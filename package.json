@@ -1,0 +1,16 @@
+{
+  "name": "yilian-logistics",
+  "version": "1.0.0",
+  "description": "Yilian Logistics Management System - Express + EJS + SQLite (role-based: customer / courier / admin)",
+  "main": "server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "dependencies": {
+    "cookie-session": "^2.1.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

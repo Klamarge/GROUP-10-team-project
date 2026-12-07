@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<h1><%= t('order.new') %></h1>
+<form method="post" action="/orders" class="card grid2" id="orderForm" data-currency="HK$">
+  <fieldset><legend><%= t('order.sender') %></legend>
+    <label><%= t('f.name') %><input name="sender_name" value="<%= user.full_name %>" required></label>
+    <label><%= t('f.phone') %><input name="sender_phone" value="<%= user.phone %>" required></label>
+    <label><%= t('f.zone') %><select name="origin_zone"><% zones.forEach(z => { %><option <%= z === user.zone ? 'selected' : '' %>><%= z %></option><% }) %></select></label>
+    <label><%= t('f.address') %><input name="origin_addr" required></label>
+  </fieldset>
+  <fieldset><legend><%= t('order.receiver') %></legend>
+    <label><%= t('f.name') %><input name="receiver_name" required></label>
+    <label><%= t('f.phone') %><input name="receiver_phone" required></label>
+    <label><%= t('f.zone') %><select name="dest_zone"><% zones.forEach((z, i) => { %><option <%= i === 1 ? 'selected' : '' %>><%= z %></option><% }) %></select></label>
+    <label><%= t('f.address') %><input name="dest_addr" required></label>
+  </fieldset>
+  <fieldset class="full"><legend><%= t('order.parcel') %></legend>
+    <div class="grid3">
+      <label><%= t('f.item') %><input name="item_desc"></label>
+      <label><%= t('f.weight') %><input name="weight" type="number" step="0.1" min="0.1" max="50" value="1" required></label>
+      <label><%= t('order.service') %><select name="service"><% services.forEach(s => { %><option value="<%= s %>"><%= t('svc.' + s) %></option><% }) %></select></label>
+    </div>
+  </fieldset>
+  <div class="full row">
+    <div><span class="muted"><%= t('order.estimated') %></span> <span class="price" id="fee">—</span></div>
+    <button class="btn"><%= t('order.createBtn') %></button>
+  </div>
+</form>
+<%- include('../partials/foot') %>

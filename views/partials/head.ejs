@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= t(title || 'app.name') %> · <%= t('app.name') %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="/"><%= t('app.name') %></a>
+    <nav class="links">
+      <% if (user && user.role === 'user') { %>
+        <a href="/orders" class="<%= path.startsWith('/orders') ? 'on' : '' %>"><%= t('nav.orders') %></a>
+        <a href="/orders/new" class="<%= path === '/orders/new' ? 'on' : '' %>"><%= t('nav.newOrder') %></a>
+      <% } else if (user && user.role === 'courier') { %>
+        <a href="/courier/tasks" class="<%= path.startsWith('/courier') ? 'on' : '' %>"><%= t('nav.tasks') %></a>
+      <% } else if (user && user.role === 'admin') { %>
+        <a href="/admin" class="<%= path === '/admin' ? 'on' : '' %>"><%= t('nav.dashboard') %></a>
+        <a href="/admin/orders" class="<%= path.startsWith('/admin/orders') ? 'on' : '' %>"><%= t('nav.adminOrders') %></a>
+        <a href="/admin/users" class="<%= path.startsWith('/admin/users') ? 'on' : '' %>"><%= t('nav.accounts') %></a>
+        <a href="/admin/logs" class="<%= path.startsWith('/admin/logs') ? 'on' : '' %>"><%= t('nav.logs') %></a>
+      <% } %>
+      <% if (user) { %>
+        <a href="/track" class="<%= path.startsWith('/track') ? 'on' : '' %>"><%= t('nav.track') %></a>
+        <a href="/notifications" class="<%= path === '/notifications' ? 'on' : '' %>"><%= t('nav.notifications') %><% if (unread) { %> <span class="count"><%= unread %></span><% } %></a>
+      <% } %>
+    </nav>
+    <div class="tools">
+      <% if (user) { %>
+        <span class="who"><%= user.full_name %> · <%= t('role.' + user.role) %></span>
+        <form method="post" action="/logout"><button class="link"><%= t('nav.logout') %></button></form>
+      <% } %>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<%- include('flash') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<h1><%= t('nav.tasks') %></h1>
+<% const NEXT = { assigned: ['accept', 'btn.accept'], accepted: ['pickup', 'btn.pickup'], in_transit: ['out-for-delivery', 'btn.out'], out_for_delivery: ['deliver', 'btn.deliver'] }; %>
+<div class="cards">
+<% tasks.forEach(o => { const n = NEXT[o.status]; %>
+  <section class="card">
+    <div class="row"><strong><%= o.order_no %></strong><%- include('../partials/status', { s: o.status }) %></div>
+    <p><%= o.origin_zone %> → <%= o.dest_zone %><br><span class="sub"><%= o.origin_addr %> → <%= o.dest_addr %></span></p>
+    <p class="sub"><%= o.receiver_name %> · <%= o.receiver_phone %> · <%= o.weight %> kg · <a href="/track/<%= o.tracking_no %>"><%= o.tracking_no %></a></p>
+    <% if (n) { %><form method="post" action="/courier/tasks/<%= o.id %>/<%= n[0] %>"><button class="btn block"><%= t(n[1]) %></button></form><% } %>
+  </section>
+<% }) %>
+</div>
+<% if (!tasks.length) { %><p class="empty"><%= t('common.empty') %></p><% } %>
+<%- include('../partials/foot') %>

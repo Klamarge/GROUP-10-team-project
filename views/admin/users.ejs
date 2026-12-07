@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<h1><%= t('nav.accounts') %></h1>
+<section class="card"><h2><%= t('admin.newAccount') %></h2>
+  <form method="post" action="/admin/users" class="grid3">
+    <label><%= t('f.username') %><input name="username" required></label>
+    <label><%= t('f.password') %><input name="password" type="password" minlength="6" required></label>
+    <label><%= t('f.fullName') %><input name="full_name"></label>
+    <label><%= t('f.phone') %><input name="phone"></label>
+    <label><%= t('f.zone') %><select name="zone"><% zones.forEach(z => { %><option><%= z %></option><% }) %></select></label>
+    <label><%= t('f.role') %><select name="role"><option value="courier"><%= t('role.courier') %></option><option value="user"><%= t('role.user') %></option></select></label>
+    <label><%= t('f.vehicle') %><input name="vehicle" placeholder="Van"></label>
+    <label><%= t('f.capacity') %><input name="capacity" type="number" min="1" value="5"></label>
+    <div class="end"><button class="btn"><%= t('common.create') %></button></div>
+  </form>
+</section>
+<section class="card"><div class="scroll"><table>
+  <thead><tr><th><%= t('f.username') %></th><th><%= t('f.name') %></th><th><%= t('f.role') %></th><th><%= t('f.zone') %></th><th></th></tr></thead>
+  <% users.forEach(u => { %><tr>
+    <td><%= u.username %></td><td><%= u.full_name %></td><td><%= t('role.' + u.role) %></td><td><%= u.zone || '—' %></td>
+    <td><% if (u.role !== 'admin') { %><form method="post" action="/admin/users/<%= u.id %>/delete" data-confirm="<%= t('common.sure') %>"><button class="link danger"><%= t('common.delete') %></button></form><% } %></td>
+  </tr><% }) %>
+</table></div></section>
+<%- include('../partials/foot') %>

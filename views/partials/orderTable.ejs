@@ -1,0 +1,20 @@
+<%# Order table: `orders` array; set detailBase to link each row to a detail page %>
+<div class="scroll"><table>
+  <thead><tr>
+    <th><%= t('order.no') %></th><th><%= t('order.route') %></th><th><%= t('order.service') %></th>
+    <th class="r"><%= t('order.fee') %></th><th><%= t('order.status') %></th><th><%= t('order.created') %></th>
+  </tr></thead>
+  <tbody>
+  <% orders.forEach(o => { %>
+    <tr>
+      <td><a href="<%= detailBase ? detailBase + o.id : '/track/' + o.tracking_no %>"><%= o.order_no %></a><div class="sub"><%= o.tracking_no %></div></td>
+      <td><%= o.origin_zone %> → <%= o.dest_zone %></td>
+      <td><%= t('svc.' + o.service) %> · <%= o.weight %> kg</td>
+      <td class="r"><%= money(o.fee) %></td>
+      <td><%- include('status', { s: o.status }) %></td>
+      <td class="sub"><%= fmtDate(o.created_at) %></td>
+    </tr>
+  <% }) %>
+  <% if (!orders.length) { %><tr><td colspan="6" class="empty"><%= t('common.empty') %></td></tr><% } %>
+  </tbody>
+</table></div>

@@ -1,0 +1,8 @@
+<ol class="timeline">
+  <% events.slice().reverse().forEach((e, i) => { %>
+    <li class="<%= i === 0 ? 'now' : '' %>">
+      <div><strong><%= t('status.' + e.status) %></strong> <span class="sub"><%= fmtDate(e.created_at) %></span></div>
+      <% if (e.note) { %><div class="sub"><%= e.note %></div><% } %>
+    </li>
+  <% }) %>
+</ol>

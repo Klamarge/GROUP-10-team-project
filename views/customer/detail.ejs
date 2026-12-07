@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<div class="row head"><h1><%= order.order_no %></h1><%- include('../partials/status', { s: order.status }) %></div>
+<% if (order.status === 'awaiting_payment') { %>
+<section class="card">
+  <h2><%= t('pay.title') %></h2>
+  <p class="muted"><%= t('pay.hint') %></p>
+  <form method="post" action="/orders/<%= order.id %>/pay" class="inline">
+    <span class="price"><%= money(payment.amount) %></span>
+    <input name="password" type="password" placeholder="<%= t('f.password') %>" required>
+    <button class="btn"><%= t('pay.btn') %></button>
+  </form>
+</section>
+<% } %>
+<section class="card">
+  <dl class="kv">
+    <dt><%= t('order.tracking') %></dt><dd><a href="/track/<%= order.tracking_no %>"><%= order.tracking_no %></a></dd>
+    <dt><%= t('order.sender') %></dt><dd><%= order.sender_name %> · <%= order.sender_phone %><div class="sub"><%= order.origin_zone %>, <%= order.origin_addr %></div></dd>
+    <dt><%= t('order.receiver') %></dt><dd><%= order.receiver_name %> · <%= order.receiver_phone %><div class="sub"><%= order.dest_zone %>, <%= order.dest_addr %></div></dd>
+    <dt><%= t('order.service') %></dt><dd><%= t('svc.' + order.service) %> · <%= order.weight %> kg · <%= order.item_desc %></dd>
+    <dt><%= t('order.fee') %></dt><dd><%= money(order.fee) %></dd>
+    <dt><%= t('order.courier') %></dt><dd><%= order.courier_name || '—' %></dd>
+  </dl>
+</section>
+<section class="card"><h2><%= t('order.timeline') %></h2><%- include('../partials/timeline', { events }) %></section>
+<% if (['awaiting_payment', 'awaiting_pickup'].includes(order.status) && !order.courier_id) { %>
+  <form method="post" action="/orders/<%= order.id %>/cancel" data-confirm="<%= t('common.sure') %>"><button class="btn ghost"><%= t('order.cancel') %></button></form>
+<% } %>
+<%- include('../partials/foot') %>

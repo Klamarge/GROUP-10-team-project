@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<h1><%= t('nav.dashboard') %></h1>
+<div class="stats">
+  <div class="card stat"><div class="sub"><%= t('dash.total') %></div><div class="num"><%= stats.total %></div></div>
+  <div class="card stat"><div class="sub"><%= t('dash.rate') %></div><div class="num"><%= stats.deliveryRate %>%</div></div>
+  <div class="card stat"><div class="sub"><%= t('dash.revenue') %></div><div class="num"><%= money(stats.revenue) %></div></div>
+  <div class="card stat"><div class="sub"><%= t('dash.failed') %></div><div class="num"><%= stats.failedDispatches %></div></div>
+</div>
+<% const max = Math.max(1, ...stats.byStatus.map(s => s.n)); const maxD = Math.max(1, ...stats.perDay.map(s => s.n)); %>
+<div class="grid2">
+  <section class="card"><h2><%= t('dash.byStatus') %></h2>
+    <% stats.byStatus.forEach(s => { %><div class="bar-row"><span><%= t('status.' + s.status) %></span><div class="track"><i style="width:<%= s.n / max * 100 %>%"></i></div><b><%= s.n %></b></div><% }) %>
+  </section>
+  <section class="card"><h2><%= t('dash.perDay') %></h2>
+    <% stats.perDay.forEach(s => { %><div class="bar-row"><span><%= s.d.slice(5) %></span><div class="track"><i style="width:<%= s.n / maxD * 100 %>%"></i></div><b><%= s.n %></b></div><% }) %>
+  </section>
+</div>
+<section class="card"><h2><%= t('dash.couriers') %></h2><div class="scroll"><table>
+  <thead><tr><th><%= t('f.name') %></th><th><%= t('f.zone') %></th><th class="r"><%= t('dash.active') %></th><th class="r"><%= t('dash.done') %></th><th class="r"><%= t('dash.rating') %></th></tr></thead>
+  <% stats.couriers.forEach(c => { %><tr><td><%= c.full_name %></td><td><%= c.zone %></td><td class="r"><%= c.active %> / <%= c.capacity %></td><td class="r"><%= c.delivered %></td><td class="r"><%= c.rating %></td></tr><% }) %>
+</table></div></section>
+<%- include('../partials/foot') %>

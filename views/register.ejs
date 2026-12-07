@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<section class="card narrow">
+  <h1><%= t('register.title') %></h1>
+  <form method="post" action="/register" class="stack">
+    <label><%= t('f.username') %><input name="username" required></label>
+    <label><%= t('f.password') %> <span class="muted">(≥ 6)</span><input name="password" type="password" minlength="6" required></label>
+    <label><%= t('f.fullName') %><input name="full_name"></label>
+    <label><%= t('f.phone') %><input name="phone"></label>
+    <button class="btn"><%= t('register.submit') %></button>
+  </form>
+  <p class="muted small"><a href="/login"><%= t('register.back') %></a></p>
+</section>
+<%- include('partials/foot') %>

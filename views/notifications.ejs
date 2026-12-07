@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+<h1><%= t('nav.notifications') %></h1>
+<section class="card list">
+  <% items.forEach(n => { %>
+    <div class="item <%= n.is_read ? '' : 'unread' %>">
+      <div><strong><%= t(n.title) %></strong><div class="sub"><%= n.body %></div></div>
+      <div class="sub"><%= fmtDate(n.created_at) %></div>
+    </div>
+  <% }) %>
+  <% if (!items.length) { %><p class="empty"><%= t('common.empty') %></p><% } %>
+</section>
+<%- include('partials/foot') %>

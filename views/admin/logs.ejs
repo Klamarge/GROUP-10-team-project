@@ -1,0 +1,8 @@
+<%- include('../partials/head') %>
+<h1><%= t('nav.logs') %></h1>
+<p class="muted"><%= t('logs.hint') %></p>
+<section class="card"><div class="scroll"><table>
+  <thead><tr><th><%= t('logs.time') %></th><th><%= t('logs.actor') %></th><th><%= t('logs.method') %></th><th><%= t('logs.detail') %></th></tr></thead>
+  <% logs.forEach(l => { %><tr><td class="sub"><%= fmtDate(l.created_at) %></td><td><%= l.actor %></td><td><code><%= l.method %></code></td><td class="sub"><%= l.detail %></td></tr><% }) %>
+</table></div></section>
+<%- include('../partials/foot') %>

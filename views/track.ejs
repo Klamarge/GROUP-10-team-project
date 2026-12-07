@@ -1,0 +1,18 @@
+<%- include('partials/head') %>
+<h1><%= t('nav.track') %></h1>
+<form method="get" action="/track" class="card inline">
+  <input name="no" placeholder="YL…" value="<%= order ? order.tracking_no : '' %>" required>
+  <button class="btn"><%= t('track.go') %></button>
+</form>
+<% if (order) { %>
+<section class="card">
+  <div class="row"><div><h2><%= order.tracking_no %></h2><div class="sub"><%= order.order_no %></div></div><%- include('partials/status', { s: order.status }) %></div>
+  <dl class="kv">
+    <dt><%= t('order.route') %></dt><dd><%= order.origin_zone %> → <%= order.dest_zone %></dd>
+    <dt><%= t('order.courier') %></dt><dd><%= order.courier_name || '—' %></dd>
+    <dt><%= t('order.service') %></dt><dd><%= t('svc.' + order.service) %> · <%= order.weight %> kg</dd>
+  </dl>
+  <%- include('partials/timeline', { events }) %>
+</section>
+<% } %>
+<%- include('partials/foot') %>

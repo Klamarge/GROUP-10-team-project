@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<div class="row head"><h1><%= t('nav.adminOrders') %></h1>
+  <form method="post" action="/admin/dispatch"><button class="btn"><%= t('admin.autoDispatch') %></button></form></div>
+<% if (pending.length) { %>
+<section class="card"><h2><%= t('admin.pending') %> (<%= pending.length %>)</h2>
+  <% pending.forEach(o => { %>
+    <form method="post" action="/admin/orders/<%= o.id %>/assign" class="inline sp">
+      <span><%= o.order_no %> · <%= o.origin_zone %> → <%= o.dest_zone %></span>
+      <select name="courier_id"><% couriers.forEach(c => { %><option value="<%= c.id %>"><%= c.full_name %> (<%= c.zone %>)</option><% }) %></select>
+      <button class="btn small"><%= t('admin.assign') %></button>
+    </form>
+  <% }) %>
+</section>
+<% } %>
+<section class="card"><div class="scroll"><table>
+  <thead><tr><th><%= t('order.no') %></th><th><%= t('order.route') %></th><th><%= t('order.courier') %></th><th class="r"><%= t('order.fee') %></th><th><%= t('order.status') %></th><th></th></tr></thead>
+  <% orders.forEach(o => { %>
+  <tr>
+    <td><a href="/track/<%= o.tracking_no %>"><%= o.order_no %></a><div class="sub"><%= o.sender_name %></div></td>
+    <td><%= o.origin_zone %> → <%= o.dest_zone %></td>
+    <td>
+      <% if (['awaiting_pickup', 'assigned', 'accepted'].includes(o.status)) { %>
+        <form method="post" action="/admin/orders/<%= o.id %>/assign" class="inline">
+          <select name="courier_id"><% couriers.forEach(c => { %><option value="<%= c.id %>" <%= c.id === o.courier_id ? 'selected' : '' %>><%= c.full_name %></option><% }) %></select>
+          <button class="btn small ghost"><%= t('admin.assign') %></button>
+        </form>
+      <% } else { %><%= o.courier_name || '—' %><% } %>
+    </td>
+    <td class="r"><%= money(o.fee) %></td>
+    <td><%- include('../partials/status', { s: o.status }) %></td>
+    <td><form method="post" action="/admin/orders/<%= o.id %>/delete" data-confirm="<%= t('common.sure') %>"><button class="link danger"><%= t('common.delete') %></button></form></td>
+  </tr>
+  <% }) %>
+</table></div></section>
+<%- include('../partials/foot') %>
