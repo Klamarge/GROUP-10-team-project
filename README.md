@@ -8,7 +8,7 @@ and a **RESTful JSON API** share the same controllers and services, backed by a 
 |---|---|
 | Course | COMP 3810SEF – Server-side Technologies and Cloud Computing |
 | Group | `<GROUP NUMBER>` |
-| Members | `<NAME 1 (student ID)>`, `<NAME 2 (student ID)>`, … |
+| Members | ` Yang Yaoming 13734371, Wong King Ki 13880651, Lai Tsz Ki 13880165，Wu Zhijian 13733429，Wang Junjie 13742611，Li Jiajun 13282595, Huang Hao 13592708`, … |
 | Stack | Node.js ≥ 22.5, Express 4, EJS, cookie-session, SQLite (`node:sqlite`, built into Node) |
 
 ## 1. Setup
