@@ -9,7 +9,6 @@ and a **RESTful JSON API** share the same controllers and services, backed by a 
 | Course | COMP 3810SEF – Server-side Technologies and Cloud Computing |
 | Group | `<GROUP NUMBER>` |
 | Members | `<NAME 1 (student ID)>`, `<NAME 2 (student ID)>`, … |
-| Cloud URL | `<https://YOUR-APP.example.com>` (fill in after deployment) |
 | Stack | Node.js ≥ 22.5, Express 4, EJS, cookie-session, SQLite (`node:sqlite`, built into Node) |
 
 ## 1. Setup
